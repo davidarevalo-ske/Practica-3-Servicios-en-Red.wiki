@@ -9,7 +9,11 @@ sudo firewall-cmd --list-all</span></code></pre><h3><span>2.6 Configuración del
 net start w32time
 w32tm /resync</span></code></pre><h3><span>Evidencias</span></h3><ul><li><p><span>Reloj de Windows alterado. 
 <img width="780" height="485" alt="ntp-1" src="https://github.com/user-attachments/assets/adbe8263-54b4-4c2b-848a-158d90dc63d6" />
-</span></p></li><li><p><span>Captura 2: Configuración de Chrony y Firewall en CentOS.</span></p></li><li><p><span>Captura 3: Sincronización correcta desde Windows.</span></p></li></ul><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2>
+</span></p></li><li><p><span>Configuración de Chrony y Firewall en CentOS.
+<img width="780" height="438" alt="ntp-2" src="https://github.com/user-attachments/assets/506bcc20-58d3-48fe-a536-6998d058e98e" />
+</span></p></li><li><p><span>Sincronización correcta desde Windows.  
+<img width="780" height="453" alt="ntp-3" src="https://github.com/user-attachments/assets/133be372-ef01-45b2-98e7-34f8250e19c5" />
+</span></p></li></ul><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2>
 Elemento | Configuración
 -- | --
 Servicio | Chrony
