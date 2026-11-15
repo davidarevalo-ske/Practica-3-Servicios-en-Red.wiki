@@ -7,7 +7,9 @@ sudo firewall-cmd --reload</span></code></pre><h3><span>2.5 Verificación</span>
 chronyc sources -v
 sudo firewall-cmd --list-all</span></code></pre><h3><span>2.6 Configuración del cliente Windows</span></h3><p><span>Abrir CMD como administrador y ejecutar:</span></p><pre><code><span>w32tm /config /manualpeerlist:"192.168.100.145" /syncfromflags:manual /reliable:YES /update</span></code></pre><p><span>Después:</span></p><pre><code><span>net stop w32time
 net start w32time
-w32tm /resync</span></code></pre><h3><span>Evidencias</span></h3><ul><li><p><span>Captura 1: Reloj de Windows alterado.</span></p></li><li><p><span>Captura 2: Configuración de Chrony y Firewall en CentOS.</span></p></li><li><p><span>Captura 3: Sincronización correcta desde Windows.</span></p></li></ul><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2>
+w32tm /resync</span></code></pre><h3><span>Evidencias</span></h3><ul><li><p><span>Reloj de Windows alterado. 
+<img width="780" height="485" alt="ntp-1" src="https://github.com/user-attachments/assets/adbe8263-54b4-4c2b-848a-158d90dc63d6" />
+</span></p></li><li><p><span>Captura 2: Configuración de Chrony y Firewall en CentOS.</span></p></li><li><p><span>Captura 3: Sincronización correcta desde Windows.</span></p></li></ul><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2>
 Elemento | Configuración
 -- | --
 Servicio | Chrony
