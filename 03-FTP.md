@@ -18,7 +18,11 @@ chroot_local_user=YES
 allow_writeable_chroot=YES
 pasv_enable=YES
 pasv_min_port=40000
-pasv_max_port=40100</span></code></pre><p><span>Después de guardar los cambios:</span></p><pre><code><span>sudo systemctl restart vsftpd</span></code></pre><p><strong><span>Evidencias:</span></strong></p><ul><li><p><span>Captura 1: creación del usuario y resultado de </span><code><span>grep ftp_estudiante /etc/passwd</span></code><span>.</span></p></li><li><p><span>Captura 2: configuración del archivo </span><code><span>vsftpd.conf</span></code><span>.</span></p></li></ul><h2><span>03 Aseguramiento Seguridad SELinux/Firewall</span></h2><p><span>Se habilitan los puertos necesarios en Firewalld:</span></p><pre><code><span>sudo firewall-cmd --add-service=ftp --permanent
+pasv_max_port=40100</span></code></pre><p><span>Después de guardar los cambios:</span></p><pre><code><span>sudo systemctl restart vsftpd</span></code></pre><p><strong><span>Evidencias:</span></strong></p><ul><li><p><span>Creación del usuario y resultado de 
+<img width="780" height="900" alt="ftp-1" src="https://github.com/user-attachments/assets/da85ec25-c86d-4b53-bfe2-cc4d35b2e026" />
+</span><code><span>grep ftp_estudiante /etc/passwd</span></code><span>.</span></p></li><li><p><span>Configuración del archivo 
+<img width="780" height="663" alt="ftp-2" src="https://github.com/user-attachments/assets/44ffa534-0be4-4b78-98fc-70fd612af4e0" />
+ </span><code><span>vsftpd.conf</span></code><span>.</span></p></li></ul><h2><span>03 Aseguramiento Seguridad SELinux/Firewall</span></h2><p><span>Se habilitan los puertos necesarios en Firewalld:</span></p><pre><code><span>sudo firewall-cmd --add-service=ftp --permanent
 sudo firewall-cmd --add-port=40000-40100/tcp --permanent
 sudo firewall-cmd --reload</span></code></pre><p><span>Se habilita el booleano de SELinux indicado en la guía:</span></p><pre><code><span>sudo setsebool -P ftpd_full_access on</span></code></pre><p><span>Comandos de comprobación:</span></p><pre><code><span>sudo firewall-cmd --list-all
 getsebool ftpd_full_access</span></code></pre><p><strong><span>Puertos utilizados:</span></strong></p>
