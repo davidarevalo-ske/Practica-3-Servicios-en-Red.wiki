@@ -4,7 +4,11 @@
 sudo firewall-cmd --reload</span></code></pre><h3><span>2.4 Verificación del servicio</span></h3><pre><code><span>sudo systemctl status sshd
 sudo firewall-cmd --list-all
 sudo ss -tlnp | grep ssh
-sudo sshd -T | grep '^port'</span></code></pre><p><span>El servicio debe encontrarse activo y escuchando en el puerto 2222.</span></p><h3><span>2.5 Conexión desde MobaXterm</span></h3><p><span>Se realizó una conexión remota desde Windows utilizando MobaXterm con los siguientes datos:</span></p><ul><li><p><span>Remote host: 192.168.100.145</span></p></li><li><p><span>Port: 2222</span></p></li><li><p><span>Username: Usuario de CentOS.</span></p></li></ul><p><strong><span>Evidencia 1: Servicio SSH activo y configuración del Firewall.</span></strong></p><p><span>[INSERTAR AQUÍ LA CAPTURA 1]</span></p><p><strong><span>Evidencia 2: Conexión remota exitosa mediante MobaXterm.</span></strong></p><p><span>[INSERTAR AQUÍ LA CAPTURA 2]</span></p><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2><p><span>El servicio SSH utiliza una conexión TCP mediante el puerto 2222.</span></p>
+sudo sshd -T | grep '^port'</span></code></pre><p><span>El servicio debe encontrarse activo y escuchando en el puerto 2222.</span></p><h3><span>2.5 Conexión desde MobaXterm</span></h3><p><span>Se realizó una conexión remota desde Windows utilizando MobaXterm con los siguientes datos:</span></p><ul><li><p><span>Remote host: 192.168.100.145</span></p></li><li><p><span>Port: 2222</span></p></li><li><p><span>Username: Usuario de CentOS.</span></p></li></ul><p><strong><span>Evidencia 1: Servicio SSH activo y configuración del Firewall.</span></strong></p><p><span> 
+<img width="624" height="379" alt="ssh-1" src="https://github.com/user-attachments/assets/674a9773-fee6-47ae-aa97-d5e98a7b5ba0" />
+</span></p><p><strong><span>Evidencia 2: Conexión remota exitosa mediante MobaXterm.</span></strong></p><p><span>
+<img width="780" height="463" alt="ssh 2" src="https://github.com/user-attachments/assets/99678f07-b43c-401c-9dc2-3b60d29337a3" />
+</span></p><h2><span>3. Aseguramiento: Seguridad SELinux y Firewall</span></h2><p><span>El servicio SSH utiliza una conexión TCP mediante el puerto 2222.</span></p>
 Elemento | Configuración
 -- | --
 Servicio | SSH (sshd)
